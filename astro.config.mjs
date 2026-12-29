@@ -1,7 +1,6 @@
 import { defineConfig } from 'astro/config';
 
-// TODO: Replace with production domain URL when deployed.
-export const SITE_URL = 'https://example.com';
+export const SITE_URL = 'https://tarangvarhsney.dev';
 
 export default defineConfig({
   site: SITE_URL,

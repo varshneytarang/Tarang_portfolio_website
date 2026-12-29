@@ -44,7 +44,17 @@ const NAV = [
         <p class="era-subtitle">Bronze Age, c. 2500 BCE · Artistic Reconstruction</p>
         <h1 id="h-intro">{profile.name}</h1>
         <p class="intro-role">{profile.role}</p>
-        <p class="era-bridge">Like the planned brick grid of Mohenjo-daro, reliable software starts with structure.</p>
+        <p class="byline">
+          By <strong>{profile.name}</strong> · Updated <time datetime="2026-12-29">Dec 29, 2026</time>
+        </p>
+        <div class="tldr-box">
+          <h3>TL;DR — Engineering Summary</h3>
+          <ul>
+            <li><strong>Education:</strong> B.Tech CSE at <a href="https://www.iiitnr.ac.in/" target="_blank" rel="noopener noreferrer">IIIT Naya Raipur</a> (9.0/10 CGPA, 2027).</li>
+            <li><strong>Production Impact:</strong> Shipped alumni portal to 100+ users; cut API latency 420ms → 120ms (3.5×).</li>
+            <li><strong>AI &amp; Vision:</strong> 96.93% defect-detection accuracy at 0.073s (Samsung R&amp;D PRISM); 7-agent <a href="https://langchain-ai.github.io/langgraph/" target="_blank" rel="noopener noreferrer">LangGraph</a> system (&lt;2s).</li>
+          </ul>
+        </div>
         <p>{profile.summary}</p>
         <div class="action-row">
           <a class="btn-pill btn-pill--amber" href={profile.resumeUrl} download="Tarang_Varshney_Resume.pdf">
@@ -84,6 +94,23 @@ const NAV = [
         {profile.about.map((sentence) => (
           <p>{sentence}</p>
         ))}
+        <blockquote class="quote-block">
+          “Silent failures in production are the most dangerous kind—every system I build prioritizes measurable latency, schema validation, and explicit fallbacks.”
+        </blockquote>
+        <table class="metrics-table" aria-label="Key Engineering Metrics">
+          <thead>
+            <tr>
+              <th>Metric</th>
+              <th>Outcome</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Academic Standing</td><td>9.0/10 CGPA (9.52 latest SGPA)</td></tr>
+            <tr><td>Samsung R&amp;D PRISM</td><td>96.93% accuracy · 0.073s inference</td></tr>
+            <tr><td>API Optimization</td><td>420ms → 120ms (3.5× speedup)</td></tr>
+            <tr><td>Competitive Programming</td><td><a href={profile.atcoder} target="_blank" rel="noopener noreferrer">AtCoder 4-kyu (1208)</a> · <a href={profile.leetcode} target="_blank" rel="noopener noreferrer">LeetCode Top 9% (1786)</a></td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
@@ -156,7 +183,9 @@ const NAV = [
       <div class="era-panel">
         <p class="era-subtitle">Industry, c. 1850</p>
         <h2 id="h-achievements">Achievements</h2>
-        <p class="era-bridge">Research, precision engineering, and measurable reach across domains.</p>
+        <p class="era-bridge">
+          Research published with <a href="https://www.springer.com/gp/computer-science/lncs" target="_blank" rel="noopener noreferrer">Springer LNCS</a> / LNNS and verified engineering benchmarks.
+        </p>
         <div class="stack-list">
           {profile.achievements.map((item) => (
             <article class="entry-card">
@@ -186,6 +215,15 @@ const NAV = [
           <a class="btn-pill btn-pill--ghost" href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a>
           <a class="btn-pill btn-pill--ghost" href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <a class="btn-pill btn-pill--ghost" href={profile.resumeUrl} download="Tarang_Varshney_Resume.pdf">Resume PDF</a>
+        </div>
+
+        <div class="faq-list">
+          <h3>What systems does Tarang Varshney build?</h3>
+          <p>Full-stack React.js/TypeScript, Node.js/FastAPI, and PostgreSQL applications alongside multi-agent LangGraph and RAG AI systems.</p>
+          <h3>What measurable results has he shipped?</h3>
+          <p>100+ users on the IIIT-NR Alumni Portal (420ms → 120ms API latency), 96.93% accuracy at 0.073s inference at Samsung R&amp;D PRISM, and two Springer papers.</p>
+          <h3>How can recruiters contact Tarang Varshney?</h3>
+          <p>Email <a href={`mailto:${profile.email}`}>{profile.email}</a>, connect on LinkedIn, or download the resume PDF above.</p>
         </div>
       </div>
     </section>
