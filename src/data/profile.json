@@ -1,0 +1,148 @@
+{
+  "siteUrl": "TODO: https://your-domain.com",
+  "name": "Tarang Varshney",
+  "role": "Full-Stack & AI Engineer",
+  "summary": "Full-stack and AI engineer building reliable React/TypeScript frontends, Node.js/FastAPI backends, PostgreSQL systems, and grounded LangGraph and RAG pipelines.",
+  "location": "Naya Raipur, Chhattisgarh, India",
+  "email": "tarangvarshneya1@gmail.com",
+  "github": "https://github.com/varshneytarang",
+  "linkedin": "https://www.linkedin.com/in/tarang-varshney-dev54/",
+  "atcoder": "https://atcoder.jp/users/tarang03",
+  "leetcode": "https://leetcode.com/u/03tarang/",
+  "resumeUrl": "/resume.pdf",
+  "about": [
+    "I am a B.Tech Computer Science & Engineering undergraduate at IIIT Naya Raipur (CGPA 9.0/10, graduating May 2027).",
+    "I build full-stack products and grounded AI systems across React.js/TypeScript frontends, Node.js/FastAPI backends, PostgreSQL, and LangGraph/RAG pipelines.",
+    "My work includes shipping the IIIT-NR Alumni Portal to 100+ users and designing a SegFormer-based defect-detection system at Samsung R&D PRISM that reached 96.93% accuracy at 0.073s inference.",
+    "I focus on measurable outcomes, strong observability, and systems that fail loudly rather than silently in production."
+  ],
+  "skills": [
+    {
+      "group": "Languages",
+      "items": "Python, TypeScript, JavaScript (ES6+), SQL, C/C++"
+    },
+    {
+      "group": "Frontend",
+      "items": "React.js, Three.js, HTML5, CSS3, Tailwind CSS, component-based architecture, Chrome extensions"
+    },
+    {
+      "group": "Backend & Databases",
+      "items": "Node.js, Express.js, FastAPI, Flask, REST API design, JWT/OAuth2, async job queues, PostgreSQL, SQLAlchemy, MongoDB (familiarity)"
+    },
+    {
+      "group": "AI & GenAI",
+      "items": "LangGraph, LangChain, RAG (chunking, embeddings, FAISS, ChromaDB), LLM APIs (Gemini, Groq, OpenAI), prompt engineering, PyTorch, HuggingFace, image segmentation"
+    },
+    {
+      "group": "DevOps & Tools",
+      "items": "Docker, Docker Compose, Git/GitHub, CI/CD, nginx, Linux, automated testing"
+    }
+  ],
+  "projects": [
+    {
+      "id": "city-governance",
+      "title": "City Governance Multi-Agent AI System",
+      "dateLabel": "Jan 2026 – Mar 2026",
+      "problem": "Cross-domain municipal operations require querying and coordinating evidence across health, water, finance, and infrastructure databases without brittle manual handoffs.",
+      "myPart": "Architected a LangGraph coordinator routing queries to 7 specialized 6-node StateGraph agents, engineered 18 FastAPI endpoints with async job queues, JWT auth, connection pooling, and rate limiting, and built the React.js/Three.js conversational frontend.",
+      "tech": ["Python", "LangGraph", "LangChain", "FastAPI", "PostgreSQL", "React.js", "Three.js", "Docker"],
+      "hardestDecision": "TODO: Document key trade-off (e.g., schema-validated cross-agent handoffs and dual-provider Gemini/Groq fallbacks with per-agent timeouts).",
+      "result": "Sub-2s workflow completion, 90% fewer coordination delays over a 40+ table PostgreSQL schema, and 80+ automated tests.",
+      "codeUrl": "https://github.com/varshneytarang/City-Governance-System",
+      "liveUrl": "TODO"
+    },
+    {
+      "id": "mailwise",
+      "title": "MailWise – AI-Powered Email Management Platform",
+      "dateLabel": "Jan 2025 – Jun 2025",
+      "problem": "High-volume Gmail inboxes bury actionable messages and require repetitive manual sorting and summarization.",
+      "myPart": "Built a 13-endpoint Express.js REST API with OAuth2-secured Gmail integration, worker-based LLM batch processing, PostgreSQL metadata caching, webhook ingestion, and a 16-component React.js dashboard.",
+      "tech": ["Node.js", "Express.js", "React.js", "PostgreSQL", "Gemini AI", "OAuth2", "Webhooks"],
+      "hardestDecision": "TODO: Document key trade-off (e.g., webhook-driven event ingestion with PostgreSQL metadata caching vs. direct polling).",
+      "result": "Cut Gmail API request volume by 60% while delivering searchable, category-aware inbox retrieval.",
+      "codeUrl": "https://github.com/varshneytarang",
+      "codeUrlTodo": "TODO: Replace with direct MailWise repository URL",
+      "liveUrl": "TODO"
+    },
+    {
+      "id": "web-qa-rag",
+      "title": "Web QA Chatbot – Chrome Extension",
+      "dateLabel": "2025",
+      "problem": "Finding specific answers in long, live webpages requires manual searching without multi-turn conversational context.",
+      "myPart": "Built a Flask RAG pipeline with chunking, FAISS indexing, and conversational retrieval chains behind 2 ingestion and query endpoints, packaged as a Chrome extension.",
+      "tech": ["Python", "Flask", "LangChain", "FAISS", "sentence-transformers", "Gemini AI", "Playwright", "Chrome Extension"],
+      "hardestDecision": "TODO: Document key trade-off (e.g., tuning 1,000-token chunks with 190-token overlap and 384-dim all-MiniLM-L6-v2 embeddings).",
+      "result": "Grounded multi-turn webpage Q&A directly inside the browser with preserved conversational memory.",
+      "codeUrl": "https://github.com/varshneytarang/customWebsiteChatbot-site-chat",
+      "liveUrl": "TODO"
+    }
+  ],
+  "experience": [
+    {
+      "id": "samsung-prism",
+      "kind": "work",
+      "role": "Samsung R&D PRISM Intern",
+      "organization": "Samsung R&D Institute India, Bangalore (Remote)",
+      "startDate": "2025-09",
+      "endDate": "2026-05",
+      "dateLabel": "Sep 2025 – May 2026",
+      "built": "Designed and trained a SegFormer dual-head segmentation network for automated image defect detection and enhancement, plus a zebra-pattern ROI visualization pipeline with standardized 4-panel export grids.",
+      "tools": ["Python", "PyTorch", "SegFormer", "HuggingFace", "Docker"],
+      "result": "96.93% detection accuracy (target 88%) at 0.073s inference (20x under the 1.5s mandate); custom Dice + Focal and Masked Huber loss raised IoU from 0.33 to 0.53 (61% gain) and enhancement acceptance to 81.87% (KPI: 80%)."
+    },
+    {
+      "id": "iiitnr-intern",
+      "kind": "work",
+      "role": "Full-Stack Developer Intern",
+      "organization": "IIIT Naya Raipur",
+      "startDate": "2025-08",
+      "endDate": "2025-12",
+      "dateLabel": "Aug 2025 – Dec 2025",
+      "built": "Built the IIIT-NR Alumni Portal end-to-end with Flask and Node.js REST APIs, a relational PostgreSQL schema, JWT auth flow, and a React.js frontend, while reviewing pull requests for 3 contributors.",
+      "tools": ["Python Flask", "Node.js", "Express.js", "React.js", "PostgreSQL", "JWT", "REST APIs", "Git", "Linux"],
+      "result": "Shipped to 100+ users across 4 Agile sprints; cut API latency from 420ms to 120ms (3.5x) by batching an N+1 query pattern; zero security issues in the post-release audit."
+    },
+    {
+      "id": "iiitnr-btech",
+      "kind": "education",
+      "role": "B.Tech, Computer Science & Engineering",
+      "organization": "International Institute of Information Technology (IIIT), Naya Raipur",
+      "startDate": "2023-08",
+      "endDate": "2027-05",
+      "dateLabel": "Aug 2023 – May 2027",
+      "built": "Undergraduate coursework and lab work in Data Structures & Algorithms, Operating Systems, distributed systems, machine learning, deep learning, and LLMs.",
+      "tools": ["C/C++", "Python", "DSA", "OS", "Distributed Systems", "AI/ML"],
+      "result": "CGPA 9.0/10 (latest SGPA 9.52/10, Top 5 in CSE batch)."
+    }
+  ],
+  "achievements": [
+    {
+      "id": "adaptsrnet",
+      "title": "AdaptSRNet Accepted for Oral Presentation",
+      "venue": "LION20 2026, Milan · Springer LNCS",
+      "date": "Mar 2026",
+      "summary": "Co-authored research paper on adaptive filter-attention fusion for image steganalysis."
+    },
+    {
+      "id": "treadsmart",
+      "title": "TreadSmart: Tyre Performance Optimization via Digital Twin",
+      "venue": "ICISS 2026 · Springer LNNS",
+      "date": "Jan 2026",
+      "summary": "Published work combining ML and mathematical simulation over industrial sensor data."
+    },
+    {
+      "id": "samsung-kpi",
+      "title": "96.93% Image-Defect Detection Accuracy",
+      "venue": "Samsung R&D PRISM",
+      "date": "2026",
+      "summary": "Exceeded the 88% accuracy target at 0.073s inference—20x faster than the 1.5s mandate."
+    },
+    {
+      "id": "cp-ranks",
+      "title": "AtCoder 4-kyu (1208) & LeetCode Top 9% (1786)",
+      "venue": "Competitive Programming",
+      "date": "2026",
+      "summary": "Consistent algorithm and data-structure contest performance."
+    }
+  ]
+}

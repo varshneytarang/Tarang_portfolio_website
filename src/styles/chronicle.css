@@ -1,0 +1,515 @@
+:root {
+  --bg: #07090e;
+  --bg-radial: #111622;
+  --panel: rgba(13, 18, 28, 0.88);
+  --panel-solid: #0d121c;
+  --panel-border: rgba(229, 154, 56, 0.2);
+  --text: #f3ece0;
+  --text-muted: #b7c0cf;
+  --amber: #f0a83c;
+  --amber-bright: #ffb020;
+  --amber-dim: rgba(240, 168, 60, 0.14);
+  --font-era: 'Cinzel', Georgia, serif;
+  --font-body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 75% 55% at 50% 35%, var(--bg-radial) 0%, var(--bg) 72%);
+  background-attachment: fixed;
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* Subtle museum film grain overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.035;
+  background-image: radial-gradient(rgba(255, 240, 210, 0.7) 0.6px, transparent 0.7px);
+  background-size: 4px 4px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--amber-bright);
+  color: #07090e;
+  font-weight: 700;
+  padding: 0.6rem 1rem;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* Decorative 2D Pixel-Art Stage */
+.pixel-stage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  image-rendering: pixelated;
+  overflow: hidden;
+}
+
+.px-world {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 320px;
+  height: 180px;
+  transform-origin: center center;
+  image-rendering: pixelated;
+}
+
+.px-era {
+  position: absolute;
+  inset: 0;
+}
+
+.px-layer,
+.px-sprite {
+  position: absolute;
+  top: 0;
+  left: 0;
+  image-rendering: pixelated;
+  will-change: transform;
+}
+
+.px-amber-spark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 3px;
+  background: #ffe082;
+  box-shadow: 0 0 6px 2px #ffb020;
+  z-index: 5;
+}
+
+.px-amber-spark--cursor {
+  width: 4px;
+  height: 11px;
+  background: #ffb020;
+  box-shadow: 0 0 8px 2px rgba(255, 176, 32, 0.8);
+}
+
+/* Persistent Museum Header Bar */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem clamp(1rem, 3vw, 2.5rem);
+  background: rgba(7, 9, 14, 0.82);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(243, 236, 224, 0.08);
+}
+
+.brand-mark {
+  font-family: var(--font-era);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.65rem;
+}
+
+.nav-links a {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 0.25rem 0.45rem;
+  border-radius: 0.25rem;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.nav-links a:hover,
+.nav-links a:focus-visible,
+.nav-links a[aria-current='location'] {
+  color: var(--amber-bright);
+  background: var(--amber-dim);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn-pill--amber {
+  background: var(--amber-bright);
+  color: #07090e;
+}
+
+.btn-pill--amber:hover,
+.btn-pill--amber:focus-visible {
+  background: #ffc554;
+  color: #07090e;
+}
+
+.btn-pill--ghost {
+  border: 1px solid rgba(243, 236, 224, 0.22);
+  color: var(--text);
+}
+
+.btn-pill--ghost:hover,
+.btn-pill--ghost:focus-visible {
+  border-color: var(--amber-bright);
+  color: var(--amber-bright);
+}
+
+/* Corner Year Counter */
+.year-counter {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.5rem;
+  z-index: 25;
+  padding: 0.45rem 0.85rem;
+  background: rgba(13, 18, 28, 0.86);
+  border: 1px solid var(--panel-border);
+  border-radius: 0.375rem;
+  font-family: var(--font-era);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--amber);
+  pointer-events: none;
+}
+
+/* Typography */
+h1, h2, h3 {
+  margin: 0;
+  color: var(--text);
+  line-height: 1.15;
+}
+
+h1 {
+  font-family: var(--font-body);
+  font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-family: var(--font-body);
+  font-size: clamp(1.65rem, 2.8vw, 2.2rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin-bottom: 0.4rem;
+}
+
+h3 {
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.era-subtitle {
+  font-family: var(--font-era);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin: 0 0 0.45rem;
+}
+
+.era-bridge {
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+  font-style: italic;
+  margin: 0 0 1.4rem;
+}
+
+p {
+  margin: 0 0 0.9rem;
+  color: var(--text-muted);
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+a {
+  color: var(--amber-bright);
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--amber-bright);
+  outline-offset: 3px;
+}
+
+/* Main & Era Sections */
+.chronicle-main {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 5.5rem clamp(1.25rem, 4vw, 3.5rem) 4rem;
+}
+
+.era-section {
+  min-height: 0;
+  display: flex;
+  align-items: flex-start;
+  padding: 32px 0;
+  background: transparent;
+  scroll-margin-top: 5rem;
+}
+
+.era-section--left {
+  justify-content: flex-start;
+}
+
+.era-section--right {
+  justify-content: flex-end;
+}
+
+.era-panel {
+  width: 100%;
+  max-width: 44%;
+  text-align: left;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 0.75rem;
+  padding: clamp(1.35rem, 2.5vw, 2rem);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+/* Cards & Lists */
+.intro-role {
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--text);
+  margin: 0.6rem 0 0.85rem;
+}
+
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.35rem;
+}
+
+.stack-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.entry-card {
+  background: rgba(7, 9, 14, 0.55);
+  border: 1px solid rgba(243, 236, 224, 0.1);
+  border-radius: 0.5rem;
+  padding: 1.15rem;
+}
+
+.entry-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.4rem 1rem;
+  margin-bottom: 0.4rem;
+}
+
+.entry-date {
+  font-size: 0.8125rem;
+  color: var(--amber);
+  font-weight: 500;
+}
+
+.entry-org {
+  font-size: 0.9rem;
+  color: var(--text);
+  margin-bottom: 0.5rem;
+}
+
+.detail-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.detail-list strong {
+  color: var(--text);
+}
+
+.skills-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.skill-group {
+  border-left: 2px solid var(--amber);
+  padding-left: 0.9rem;
+}
+
+.skill-group h3 {
+  font-size: 0.98rem;
+  margin-bottom: 0.2rem;
+}
+
+.skill-group p {
+  font-size: 0.9rem;
+}
+
+.todo-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--amber-bright);
+  background: var(--amber-dim);
+  padding: 0.1rem 0.45rem;
+  border-radius: 0.25rem;
+}
+
+.site-footer {
+  position: relative;
+  z-index: 10;
+  border-top: 1px solid rgba(243, 236, 224, 0.08);
+  padding: 1.75rem clamp(1.25rem, 4vw, 3.5rem);
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+@media (max-width: 899px) {
+  .site-header {
+    top: 38vh;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding: 0.45rem 0.75rem;
+  }
+
+  .brand-mark {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+  }
+
+  .btn-pill {
+    padding: 0.3rem 0.65rem;
+    font-size: 0.75rem;
+  }
+
+  .nav-links {
+    order: 3;
+    width: 100%;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+    white-space: nowrap;
+    padding-top: 0.3rem;
+    border-top: 1px solid rgba(243, 236, 224, 0.06);
+  }
+
+  .nav-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pixel-stage {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 38vh;
+    z-index: 20;
+    background: #07090e;
+    border-bottom: 1px solid var(--panel-border);
+  }
+
+  .chronicle-main {
+    padding-top: calc(38vh + 7.5rem);
+  }
+
+  .era-section {
+    min-height: 0;
+    justify-content: center;
+    padding: 18px 0;
+    margin-bottom: 0;
+    scroll-margin-top: calc(38vh + 7.5rem);
+  }
+
+  .era-panel {
+    max-width: 100%;
+    background: var(--panel-solid);
+  }
+
+  .year-counter {
+    top: calc(38vh - 2.25rem);
+    bottom: auto;
+    right: 0.75rem;
+    font-size: 0.75rem;
+  }
+}

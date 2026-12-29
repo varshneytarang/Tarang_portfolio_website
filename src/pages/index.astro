@@ -1,0 +1,199 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import profile from '../data/profile.json';
+
+const NAV = [
+  { id: 'intro', label: 'Intro' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'about', label: 'About' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'achievements', label: 'Achievements' },
+  { id: 'contact', label: 'Contact' },
+];
+---
+
+<BaseLayout>
+  <header class="site-header">
+    <a class="brand-mark" href="#intro">The Engineer’s Chronicle</a>
+    <nav class="nav-links" aria-label="Section navigation">
+      {NAV.map((item, idx) => (
+        <a
+          href={`#${item.id}`}
+          aria-current={idx === 0 ? 'location' : undefined}
+          data-nav-target={item.id}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+    <div class="header-actions">
+      <a class="btn-pill btn-pill--ghost" href="#projects">Projects</a>
+      <a class="btn-pill btn-pill--amber" href={profile.resumeUrl} download="Tarang_Varshney_Resume.pdf">
+        Resume
+      </a>
+    </div>
+  </header>
+
+  <div class="year-counter" id="year-counter" aria-live="off">2500 BCE</div>
+
+  <main class="chronicle-main">
+    <!-- 1. Bronze Age, c. 2500 BCE -> Intro (Object Right, Text Left) -->
+    <section id="intro" class="era-section era-section--left" data-era="bronze" aria-labelledby="h-intro">
+      <div class="era-panel">
+        <p class="era-subtitle">Bronze Age, c. 2500 BCE · Artistic Reconstruction</p>
+        <h1 id="h-intro">{profile.name}</h1>
+        <p class="intro-role">{profile.role}</p>
+        <p class="era-bridge">Like the planned brick grid of Mohenjo-daro, reliable software starts with structure.</p>
+        <p>{profile.summary}</p>
+        <div class="action-row">
+          <a class="btn-pill btn-pill--amber" href={profile.resumeUrl} download="Tarang_Varshney_Resume.pdf">
+            Download Resume (PDF)
+          </a>
+          <a class="btn-pill btn-pill--ghost" href="#projects">View Projects</a>
+          <a class="btn-pill btn-pill--ghost" href={`mailto:${profile.email}`}>{profile.email}</a>
+          <a class="btn-pill btn-pill--ghost" href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="btn-pill btn-pill--ghost" href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Sparta, c. 480 BCE -> Skills (Object Left, Text Right) -->
+    <section id="skills" class="era-section era-section--right" data-era="sparta" aria-labelledby="h-skills">
+      <div class="era-panel">
+        <p class="era-subtitle">Sparta, c. 480 BCE</p>
+        <h2 id="h-skills">Skills</h2>
+        <p class="era-bridge">Every discipline locks together like bronze shields in a disciplined wall.</p>
+        <div class="skills-list">
+          {profile.skills.map((group) => (
+            <div class="skill-group">
+              <h3>{group.group}</h3>
+              <p>{group.items}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Greece, c. 100 BCE -> About (Object Right, Text Left) -->
+    <section id="about" class="era-section era-section--left" data-era="greece" aria-labelledby="h-about">
+      <div class="era-panel">
+        <p class="era-subtitle">Greece, c. 100 BCE</p>
+        <h2 id="h-about">About</h2>
+        <p class="era-bridge">Inspired by the Antikythera mechanism: turning complex inputs into predictable motion.</p>
+        {profile.about.map((sentence) => (
+          <p>{sentence}</p>
+        ))}
+      </div>
+    </section>
+
+    <!-- 4. Rome, c. 50 CE -> Projects (Object Left, Text Right) -->
+    <section id="projects" class="era-section era-section--right" data-era="rome" aria-labelledby="h-projects">
+      <div class="era-panel">
+        <p class="era-subtitle">Rome, c. 50 CE</p>
+        <h2 id="h-projects">Projects</h2>
+        <p class="era-bridge">Each system built arch by arch so data flows reliably under real load.</p>
+        <div class="stack-list">
+          {profile.projects.map((project) => (
+            <article class="entry-card">
+              <div class="entry-header">
+                <h3>{project.title}</h3>
+                <span class="entry-date"><time datetime={project.dateLabel}>{project.dateLabel}</time></span>
+              </div>
+              <ul class="detail-list">
+                <li><strong>Problem:</strong> {project.problem}</li>
+                <li><strong>My part:</strong> {project.myPart}</li>
+                <li><strong>Tech:</strong> {project.tech.join(', ')}</li>
+                <li><strong>Hardest decision:</strong> {project.hardestDecision}</li>
+                <li><strong>Result:</strong> {project.result}</li>
+              </ul>
+              <div class="action-row" style="margin-top: 0.75rem;">
+                <a class="btn-pill btn-pill--ghost" href={project.codeUrl} target="_blank" rel="noopener noreferrer">Code</a>
+                {project.codeUrlTodo && <span class="todo-tag">{project.codeUrlTodo}</span>}
+                {project.liveUrl !== 'TODO' ? (
+                  <a class="btn-pill btn-pill--ghost" href={project.liveUrl} target="_blank" rel="noopener noreferrer">Live</a>
+                ) : (
+                  <span class="todo-tag">Live URL: TODO</span>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Medieval, c. 1200 -> Experience (Object Right, Text Left) -->
+    <section id="experience" class="era-section era-section--left" data-era="medieval" aria-labelledby="h-experience">
+      <div class="era-panel">
+        <p class="era-subtitle">Medieval, c. 1200</p>
+        <h2 id="h-experience">Experience</h2>
+        <p class="era-bridge">Each role adds another illuminated tier to the structure.</p>
+        <div class="stack-list">
+          {profile.experience.map((item) => (
+            <article class="entry-card">
+              <div class="entry-header">
+                <h3>{item.role}</h3>
+                <span class="entry-date">
+                  <time datetime={item.startDate}>{item.dateLabel.split('–')[0].trim()}</time>
+                  {' – '}
+                  <time datetime={item.endDate}>{item.dateLabel.split('–')[1]?.trim() ?? item.endDate}</time>
+                </span>
+              </div>
+              <p class="entry-org">{item.organization}</p>
+              <ul class="detail-list">
+                <li><strong>Built:</strong> {item.built}</li>
+                <li><strong>Tools:</strong> {item.tools.join(', ')}</li>
+                <li><strong>Result:</strong> {item.result}</li>
+              </ul>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Industry, c. 1850 -> Achievements (Object Left, Text Right) -->
+    <section id="achievements" class="era-section era-section--right" data-era="industry" aria-labelledby="h-achievements">
+      <div class="era-panel">
+        <p class="era-subtitle">Industry, c. 1850</p>
+        <h2 id="h-achievements">Achievements</h2>
+        <p class="era-bridge">Research, precision engineering, and measurable reach across domains.</p>
+        <div class="stack-list">
+          {profile.achievements.map((item) => (
+            <article class="entry-card">
+              <div class="entry-header">
+                <h3>{item.title}</h3>
+                <span class="entry-date"><time datetime={item.date}>{item.date}</time></span>
+              </div>
+              <p class="entry-org">{item.venue}</p>
+              <p>{item.summary}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Turning point, 1947 to today -> Contact (Object Right, Text Left) -->
+    <section id="contact" class="era-section era-section--left" data-era="turning" aria-labelledby="h-contact">
+      <div class="era-panel">
+        <p class="era-subtitle">Turning Point, 1947 to Today</p>
+        <h2 id="h-contact">Contact</h2>
+        <p class="era-bridge">Build the next chapter with me.</p>
+        <p>
+          Open to full-stack, systems, and AI engineering roles. Reach me directly by email or through my profiles below.
+        </p>
+        <div class="action-row">
+          <a class="btn-pill btn-pill--amber" href={`mailto:${profile.email}`}>{profile.email}</a>
+          <a class="btn-pill btn-pill--ghost" href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="btn-pill btn-pill--ghost" href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="btn-pill btn-pill--ghost" href={profile.resumeUrl} download="Tarang_Varshney_Resume.pdf">Resume PDF</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      The Engineer’s Chronicle · {profile.name} · Bronze Age scene is an artistic reconstruction of Mohenjo-daro’s brick grid.
+    </p>
+  </footer>
+</BaseLayout>

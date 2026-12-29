@@ -1,0 +1,80 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >> endobj
+4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+5 0 obj << /Length 3751 >> stream
+BT
+/F1 9.5 Tf
+48 756 Td
+12.5 TL
+(Tarang Varshney - Full-Stack & AI Engineer) Tj T*
+(tarangvarshneya1@gmail.com | https://github.com/varshneytarang | https://www.linkedin.com/in/tarang-varshney-dev54/) Tj T*
+() Tj T*
+(SUMMARY) Tj T*
+(Full-stack and AI engineer building reliable React/TypeScript frontends, Node.js/FastAPI) Tj T*
+(backends, PostgreSQL systems, and grounded LangGraph and RAG pipelines.) Tj T*
+() Tj T*
+(SKILLS) Tj T*
+(Languages: Python, TypeScript, JavaScript \(ES6+\), SQL, C/C++) Tj T*
+(Frontend: React.js, Three.js, HTML5, CSS3, Tailwind CSS, component-based architecture,) Tj T*
+(Chrome extensions) Tj T*
+(Backend & Databases: Node.js, Express.js, FastAPI, Flask, REST API design, JWT/OAuth2, async) Tj T*
+(job queues, PostgreSQL, SQLAlchemy, MongoDB \(familiarity\)) Tj T*
+(AI & GenAI: LangGraph, LangChain, RAG \(chunking, embeddings, FAISS, ChromaDB\), LLM APIs) Tj T*
+(\(Gemini, Groq, OpenAI\), prompt engineering, PyTorch, HuggingFace, image segmentation) Tj T*
+(DevOps & Tools: Docker, Docker Compose, Git/GitHub, CI/CD, nginx, Linux, automated testing) Tj T*
+() Tj T*
+(EXPERIENCE & EDUCATION) Tj T*
+(Samsung R&D PRISM Intern | Samsung R&D Institute India, Bangalore \(Remote\) \(Sep 2025 - May 2026\)) Tj T*
+(Built: Designed and trained a SegFormer dual-head segmentation network for automated image) Tj T*
+(defect detection and enhancement, plus a zebra-pattern ROI visualization pipeline with) Tj T*
+(standardized 4-panel export grids.) Tj T*
+(Result: 96.93% detection accuracy \(target 88%\) at 0.073s inference \(20x under the 1.5s) Tj T*
+(mandate\); custom Dice + Focal and Masked Huber loss raised IoU from 0.33 to 0.53 \(61% gain\)) Tj T*
+(and enhancement acceptance to 81.87% \(KPI: 80%\).) Tj T*
+() Tj T*
+(Full-Stack Developer Intern | IIIT Naya Raipur \(Aug 2025 - Dec 2025\)) Tj T*
+(Built: Built the IIIT-NR Alumni Portal end-to-end with Flask and Node.js REST APIs, a) Tj T*
+(relational PostgreSQL schema, JWT auth flow, and a React.js frontend, while reviewing pull) Tj T*
+(requests for 3 contributors.) Tj T*
+(Result: Shipped to 100+ users across 4 Agile sprints; cut API latency from 420ms to 120ms) Tj T*
+(\(3.5x\) by batching an N+1 query pattern; zero security issues in the post-release audit.) Tj T*
+() Tj T*
+(B.Tech, Computer Science & Engineering | International Institute of Information Technology \(IIIT\), Naya Raipur \(Aug 2023 - May 2027\)) Tj T*
+(Built: Undergraduate coursework and lab work in Data Structures & Algorithms, Operating) Tj T*
+(Systems, distributed systems, machine learning, deep learning, and LLMs.) Tj T*
+(Result: CGPA 9.0/10 \(latest SGPA 9.52/10, Top 5 in CSE batch\).) Tj T*
+() Tj T*
+(PROJECTS) Tj T*
+(City Governance Multi-Agent AI System \(Jan 2026 - Mar 2026\)) Tj T*
+(Problem: Cross-domain municipal operations require querying and coordinating evidence across) Tj T*
+(health, water, finance, and infrastructure databases without brittle manual handoffs.) Tj T*
+(Result: Sub-2s workflow completion, 90% fewer coordination delays over a 40+ table) Tj T*
+(PostgreSQL schema, and 80+ automated tests.) Tj T*
+(Code: https://github.com/varshneytarang/City-Governance-System) Tj T*
+() Tj T*
+(MailWise - AI-Powered Email Management Platform \(Jan 2025 - Jun 2025\)) Tj T*
+(Problem: High-volume Gmail inboxes bury actionable messages and require repetitive manual) Tj T*
+(sorting and summarization.) Tj T*
+(Result: Cut Gmail API request volume by 60% while delivering searchable, category-aware) Tj T*
+(inbox retrieval.) Tj T*
+(Code: https://github.com/varshneytarang) Tj T*
+() Tj T*
+(Web QA Chatbot - Chrome Extension \(2025\)) Tj T*
+(Problem: Finding specific answers in long, live webpages requires manual searching without) Tj T*
+(multi-turn conversational context.) Tj T*
+ET
+endstream endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000311 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+4114
+%%EOF

@@ -1,0 +1,83 @@
+---
+import '@fontsource/cinzel/600.css';
+import '@fontsource/cinzel/700.css';
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/500.css';
+import '@fontsource/ibm-plex-sans/600.css';
+import '../styles/chronicle.css';
+import profile from '../data/profile.json';
+import { SITE_URL } from '../../astro.config.mjs';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${profile.name} — ${profile.role} | The Engineer's Chronicle`,
+  description = `${profile.name} (${profile.role}). ${profile.summary}`,
+} = Astro.props;
+
+const canonicalUrl = new URL(Astro.url.pathname, SITE_URL).toString();
+const ogImageUrl = new URL('/og-image.png', SITE_URL).toString();
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: canonicalUrl,
+  mainEntity: {
+    '@type': 'Person',
+    name: profile.name,
+    jobTitle: profile.role,
+    description: profile.summary,
+    email: `mailto:${profile.email}`,
+    url: canonicalUrl,
+    sameAs: [profile.github, profile.linkedin],
+    alumniOf: {
+      '@type': 'CollegeOrUniversity',
+      name: 'International Institute of Information Technology, Naya Raipur',
+    },
+    knowsAbout: profile.skills.flatMap((g) => g.items.split(',').map((s) => s.trim())),
+  },
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <!-- TODO: Update SITE_URL in astro.config.mjs with production domain -->
+    <link rel="canonical" href={canonicalUrl} />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#intro">Skip to main content</a>
+    <div id="pixel-stage" class="pixel-stage" aria-hidden="true"></div>
+    <slot />
+    <script>
+      requestAnimationFrame(() => {
+        const stage = document.getElementById('pixel-stage');
+        if (stage) {
+          import('../scripts/pixelStage.ts').then(({ initPixelStage }) => initPixelStage(stage));
+        }
+      });
+    </script>
+  </body>
+</html>
