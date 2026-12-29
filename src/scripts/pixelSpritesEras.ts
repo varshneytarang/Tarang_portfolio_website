@@ -288,7 +288,55 @@ export function drawTrainSheet(): HTMLCanvasElement {
   return canvas;
 }
 
-// ── 6. TURNING POINT (1947–today) ───────────────────────────
+// ── 6. ALGORITHMIC ERA (WWII to 2005) ───────────────────────
+export function drawAlgorithmicBackdrop(): HTMLCanvasElement {
+  const { canvas, ctx } = makePixelCanvas(320, 180);
+  px(ctx, 0, 0, 320, 180, '#070B12');
+  // Early mainframe / Bombe rotor frame on right half
+  px(ctx, 174, 24, 108, 22, '#1A2436');
+  [184, 204, 224, 244, 264].forEach((rx) => {
+    px(ctx, rx, 29, 10, 12, '#3B5882');
+    px(ctx, rx + 3, 33, 4, 4, '#FFB020');
+  });
+
+  // Connected graph / algorithm tree below
+  const edges: [number, number, number, number][] = [
+    [228, 62, 192, 98],
+    [228, 62, 264, 98],
+    [192, 98, 174, 134],
+    [192, 98, 210, 134],
+    [264, 98, 246, 134],
+    [264, 98, 282, 134],
+  ];
+  edges.forEach(([x1, y1, x2, y2]) => {
+    const steps = 14;
+    for (let s = 0; s <= steps; s++) {
+      px(ctx, x1 + ((x2 - x1) * s) / steps, y1 + ((y2 - y1) * s) / steps, 2, 2, '#2B4C7E');
+    }
+  });
+  const nodes: [number, number][] = [
+    [228, 62], [192, 98], [264, 98], [174, 134], [210, 134], [246, 134], [282, 134],
+  ];
+  nodes.forEach(([nx, ny], i) => {
+    px(ctx, nx - 4, ny - 4, 9, 9, i === 0 ? '#FFB020' : '#4E79B8');
+    px(ctx, nx - 2, ny - 2, 5, 5, '#070B12');
+  });
+  return canvas;
+}
+
+export function drawTuringTapeSheet(): HTMLCanvasElement {
+  const { canvas, ctx } = makePixelCanvas(240, 12);
+  for (let f = 0; f < 2; f++) {
+    const ox = f * 120;
+    px(ctx, ox, 2, 120, 8, '#1B2538');
+    for (let x = f * 6; x < 116; x += 12) {
+      px(ctx, ox + x, 4, 4, 4, '#7AA2E3');
+    }
+  }
+  return canvas;
+}
+
+// ── 7. TURNING POINT (1947–today) ───────────────────────────
 export function drawTurningBackdrop(): HTMLCanvasElement {
   const { canvas, ctx } = makePixelCanvas(320, 180);
   px(ctx, 0, 0, 320, 180, '#05070C');

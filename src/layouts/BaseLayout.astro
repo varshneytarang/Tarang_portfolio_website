@@ -51,7 +51,15 @@ const personSchema = {
     email: `mailto:${profile.email}`,
     url: canonicalUrl,
     image: ogImageUrl,
-    sameAs: [profile.github, profile.linkedin, profile.atcoder, profile.leetcode],
+    sameAs: [
+      profile.github,
+      profile.linkedin,
+      profile.atcoder,
+      profile.leetcode,
+      profile.codeforces,
+      profile.codechef,
+      profile.hackerrank,
+    ],
     alumniOf: {
       '@type': 'CollegeOrUniversity',
       name: 'International Institute of Information Technology, Naya Raipur',

@@ -9,6 +9,9 @@
   "linkedin": "https://www.linkedin.com/in/tarang-varshney-dev54/",
   "atcoder": "https://atcoder.jp/users/tarang03",
   "leetcode": "https://leetcode.com/u/03tarang/",
+  "codeforces": "https://codeforces.com/profile/tarang54",
+  "codechef": "https://www.codechef.com/users/redeemer_54",
+  "hackerrank": "https://www.hackerrank.com/profile/tarangvarshney0",
   "resumeUrl": "/resume.pdf",
   "about": [
     "I am a B.Tech Computer Science & Engineering undergraduate at IIIT Naya Raipur (CGPA 9.0/10, graduating May 2027).",
@@ -129,20 +132,48 @@
       "venue": "ICISS 2026 · Springer LNNS",
       "date": "Jan 2026",
       "summary": "Published work combining ML and mathematical simulation over industrial sensor data."
+    }
+  ],
+  "competitiveProgramming": [
+    {
+      "platform": "LeetCode",
+      "handle": "03tarang",
+      "maxRating": "2003 (Max)",
+      "rank": "Top 2.65%",
+      "highlight": "173 problems solved (64 Easy, 88 Medium, 21 Hard) across 14 rated contests",
+      "url": "https://leetcode.com/u/03tarang/"
     },
     {
-      "id": "samsung-kpi",
-      "title": "96.93% Image-Defect Detection Accuracy",
-      "venue": "Samsung R&D PRISM",
-      "date": "2026",
-      "summary": "Exceeded the 88% accuracy target at 0.073s inference—20x faster than the 1.5s mandate."
+      "platform": "CodeChef",
+      "handle": "redeemer_54",
+      "maxRating": "1757 (Max)",
+      "rank": "3-Star",
+      "highlight": "Global Rank 811 in Starters 270",
+      "url": "https://www.codechef.com/users/redeemer_54"
     },
     {
-      "id": "cp-ranks",
-      "title": "AtCoder 4-kyu (1208) & LeetCode Top 9% (1786)",
-      "venue": "Competitive Programming",
-      "date": "2026",
-      "summary": "Consistent algorithm and data-structure contest performance."
+      "platform": "Codeforces",
+      "handle": "tarang54",
+      "maxRating": "1440 (Max)",
+      "rank": "Specialist",
+      "highlight": "Specialist rank in competitive programming rounds",
+      "url": "https://codeforces.com/profile/tarang54"
+    },
+    {
+      "platform": "AtCoder",
+      "handle": "tarang03",
+      "maxRating": "1297 (Max)",
+      "rank": "4 Kyu · Top 10.08%",
+      "highlight": "32 AtCoder Beginner Contests; Cyan peak (1297)",
+      "url": "https://atcoder.jp/users/tarang03"
+    },
+    {
+      "platform": "HackerRank",
+      "handle": "tarangvarshney0",
+      "maxRating": "5★ Problem Solving",
+      "rank": "5★ C++ · 4★ C · 3★ Python · 2★ SQL",
+      "highlight": "51 Problem Solving, 21 C++, 15 C, 16 Python, and 20 SQL challenges solved",
+      "url": "https://www.hackerrank.com/profile/tarangvarshney0"
     }
   ]
 }

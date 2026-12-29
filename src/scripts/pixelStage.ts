@@ -30,6 +30,8 @@ import {
   drawMedievalCathedral,
   drawIndustryBackdrop,
   drawTrainSheet,
+  drawAlgorithmicBackdrop,
+  drawTuringTapeSheet,
   drawTurningBackdrop,
   drawTransistorSprite,
   drawSatelliteSprite,
@@ -149,7 +151,14 @@ export function initPixelStage(stage: HTMLElement): void {
   addLayer(industry, drawIndustryBackdrop(), 'px-layer--sky');
   const train = createSprite(industry, drawTrainSheet(), 64, 36, 'px-train');
 
-  // ── 7. TURNING POINT ──────────────────────────────────────
+  // ── 7. COMPETITIVE PROGRAMMING (WWII to 2005) ─────────────
+  const cpEra = document.createElement('div');
+  cpEra.className = 'px-era';
+  world.appendChild(cpEra);
+  addLayer(cpEra, drawAlgorithmicBackdrop(), 'px-layer--sky');
+  const turingTape = createSprite(cpEra, drawTuringTapeSheet(), 120, 12, 'px-tape');
+
+  // ── 8. TURNING POINT ──────────────────────────────────────
   const turning = document.createElement('div');
   turning.className = 'px-era';
   world.appendChild(turning);
@@ -162,51 +171,101 @@ export function initPixelStage(stage: HTMLElement): void {
   spark.className = 'px-amber-spark';
   world.appendChild(spark);
 
-  const eraGroups = [bronze, sparta, greece, rome, medieval, industry, turning];
-  const eraIds = ['intro', 'skills', 'about', 'projects', 'experience', 'achievements', 'contact'];
-  const eraYears = ['2500 BCE', '480 BCE', '100 BCE', '50 CE', '1200 CE', '1850 CE', '2026'];
+  const eraGroups = [bronze, sparta, greece, rome, medieval, industry, cpEra, turning];
+  const eraIds = ['intro', 'skills', 'about', 'projects', 'experience', 'achievements', 'competitive-programming', 'contact'];
+  const eraYears = ['2500 BCE', '480 BCE', '100 BCE', '50 CE', '1200 CE', '1850 CE', '1939–2005', '2005–2026'];
 
-  // Panel entrances (panels are visible by default; JS animates them in by top 60%)
-  if (!prefersReduced) {
-    const entranceMap: Record<string, gsap.TweenVars> = {
-      intro: { clipPath: 'inset(100% 0% 0% 0%)', y: 20, ease: 'steps(6)' },
-      skills: { clipPath: 'inset(0% 50% 0% 50%)', ease: 'steps(5)' },
-      about: { clipPath: 'inset(0% 0% 100% 0%)', ease: 'steps(6)' },
-      projects: { x: -48, clipPath: 'inset(0% 100% 0% 0%)', ease: 'steps(5)' },
-      experience: { clipPath: 'inset(100% 0% 0% 0%)', ease: 'steps(5)' },
-      achievements: { clipPath: 'inset(50% 0% 50% 0%)', ease: 'steps(5)' },
-      contact: { clipPath: 'inset(49% 0% 49% 0%)', ease: 'steps(4)' },
+  // Panel entrances: strictly top-to-bottom, with pixels assembling directly into each panel
+  const panelColors = ['#0D121C', '#182235', '#F3ECE0', '#B7C0CF', '#FFB020'];
+  const renderPanelPixelAssembly = (
+    canvas: HTMLCanvasElement,
+    ctx: CanvasRenderingContext2D,
+    p: number,
+  ) => {
+    const w = canvas.width;
+    const h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+    if (p <= 0.01 || p >= 0.99) return;
+
+    const revealY = Math.floor(p * h);
+    const bandH = 26;
+    const count = 900;
+    let s = 48271;
+    const rnd = () => {
+      s = (s * 16807) % 2147483647;
+      return (s - 1) / 2147483646;
     };
 
+    for (let i = 0; i < count; i++) {
+      const tx = Math.floor(rnd() * w);
+      const ty = Math.floor(revealY - bandH * 0.4 + rnd() * bandH);
+      if (ty < 0 || ty >= h) continue;
+      // Pixels converge downward from above into their exact slot on the panel edge
+      const dist = (1 - p) * (12 + rnd() * 24);
+      const py = Math.max(0, Math.min(h - 2, Math.floor(ty - dist * (1 - p))));
+      ctx.fillStyle = panelColors[i % panelColors.length];
+      ctx.fillRect(tx, py, i % 5 === 0 ? 2 : 1, i % 5 === 0 ? 2 : 1);
+    }
+  };
+
+  if (!prefersReduced) {
     eraIds.forEach((id) => {
       const panel = document.querySelector<HTMLElement>(`#${id} .era-panel`);
       if (!panel) return;
+
+      const pCanvas = document.createElement('canvas');
+      pCanvas.className = 'panel-pixel-form';
+      pCanvas.setAttribute('aria-hidden', 'true');
+      pCanvas.width = 160;
+      pCanvas.height = Math.max(120, Math.round((panel.offsetHeight / Math.max(panel.offsetWidth, 1)) * 160));
+      panel.appendChild(pCanvas);
+      const pCtx = pCanvas.getContext('2d')!;
+      pCtx.imageSmoothingEnabled = false;
+
       if (id === 'intro') {
         gsap.fromTo(
           panel,
-          { y: 18 },
-          { y: 0, duration: 0.45, ease: 'steps(5)', clearProps: 'all' },
+          { clipPath: 'inset(0% 0% 100% 0%)', y: -14 },
+          {
+            clipPath: 'inset(0% 0% 0% 0%)',
+            y: 0,
+            duration: 0.65,
+            ease: 'steps(12)',
+            clearProps: 'clipPath,transform',
+            onUpdate() {
+              renderPanelPixelAssembly(pCanvas, pCtx, this.progress());
+            },
+            onComplete() {
+              pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+            },
+          },
         );
       } else {
-        gsap.fromTo(panel, entranceMap[id], {
-          clipPath: 'inset(0% 0% 0% 0%)',
-          x: 0,
-          y: 0,
-          ease: entranceMap[id].ease,
-          clearProps: 'all',
-          scrollTrigger: {
-            trigger: `#${id}`,
-            start: 'top 95%',
-            end: 'top 60%',
-            scrub: true,
+        gsap.fromTo(
+          panel,
+          { clipPath: 'inset(0% 0% 100% 0%)', y: -14 },
+          {
+            clipPath: 'inset(0% 0% 0% 0%)',
+            y: 0,
+            ease: 'steps(12)',
+            clearProps: 'clipPath,transform',
+            scrollTrigger: {
+              trigger: `#${id}`,
+              start: 'top 95%',
+              end: 'top 58%',
+              scrub: true,
+              onUpdate: (self) => {
+                renderPanelPixelAssembly(pCanvas, pCtx, self.progress);
+              },
+            },
           },
-        });
+        );
       }
     });
   }
 
   // Track 0..1 progress per era section + active nav/year
-  const progresses = [0.35, 0, 0, 0, 0, 0, 0];
+  const progresses = [0.35, 0, 0, 0, 0, 0, 0, 0];
   const yearEl = document.getElementById('year-counter');
   const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.nav-links a[data-nav-target]'));
 
@@ -265,8 +324,17 @@ export function initPixelStage(stage: HTMLElement): void {
       const visible = idx === activeIdx || (p > 0.02 && p < 0.98);
       g.style.display = visible ? 'block' : 'none';
       if (visible) {
-        const op = p < 0.1 ? p / 0.1 : p > 0.9 ? (1 - p) / 0.1 : 1;
-        g.style.opacity = String(idx === activeIdx ? Math.max(op, 0.85) : op);
+        if (prefersReduced || idx === 0 && p <= 0.35) {
+          g.style.clipPath = 'inset(0% 0% 0% 0%)';
+          g.style.opacity = '1';
+        } else {
+          // Top-to-bottom pixel wipe as each era enters from the top
+          const enterPct = clamp(p / 0.22, 0, 1);
+          const bottomClip = Math.round((1 - enterPct) * 100);
+          g.style.clipPath = `inset(0% 0% ${bottomClip}% 0%)`;
+          const op = p > 0.9 ? (1 - p) / 0.1 : 1;
+          g.style.opacity = String(idx === activeIdx ? Math.max(op, 0.9) : op);
+        }
       }
     });
 
@@ -325,13 +393,16 @@ export function initPixelStage(stage: HTMLElement): void {
     const p5 = prefersReduced ? 0.5 : progresses[5];
     train.el.style.transform = `translate3d(${Math.round(-64 + p5 * 220)}px, 94px, 0)`;
 
-    // Turning point
-    const p6 = prefersReduced ? 0.5 : progresses[6];
-    const a6 = clamp(p6 / 0.35, 0, 1);
-    transistor.style.transform = `translate3d(206px, ${Math.round(-50 + a6 * 112)}px, 0)`;
-    satellite.style.transform = `translate3d(${Math.round(140 + p6 * 130)}px, 24px, 0)`;
+    // Algorithmic Era (WWII to 2005)
+    turingTape.el.style.transform = `translate3d(168px, 150px, 0)`;
 
-    // Traveling amber spark -> blinking cursor in Turning Point
+    // Turning point / Modern Era (2005 to 2026)
+    const p7 = prefersReduced ? 0.5 : progresses[7];
+    const a7 = clamp(p7 / 0.35, 0, 1);
+    transistor.style.transform = `translate3d(76px, ${Math.round(-50 + a7 * 112)}px, 0)`;
+    satellite.style.transform = `translate3d(${Math.round(30 + p7 * 110)}px, 24px, 0)`;
+
+    // Traveling amber spark -> blinking cursor in Modern Era
     const sparkTargets = [
       [282 - act0 * 28, 126],
       [35, 130],
@@ -339,11 +410,12 @@ export function initPixelStage(stage: HTMLElement): void {
       [82, 62],
       [221, 90],
       [210, 108],
-      [252, 78],
+      [228, 62],
+      [122, 78],
     ];
     const [sx, sy] = sparkTargets[activeIdx];
     spark.style.transform = `translate3d(${Math.round(sx)}px, ${Math.round(sy)}px, 0)`;
-    if (activeIdx === 6) {
+    if (activeIdx === 7) {
       spark.classList.add('px-amber-spark--cursor');
       spark.style.opacity = prefersReduced || Math.sin(elapsed * 4.5) > 0 ? '1' : '0.15';
     } else {
@@ -365,6 +437,7 @@ export function initPixelStage(stage: HTMLElement): void {
       soldier.setFrame(Math.floor((elapsed * 4 + p3 * 16) % 4));
       eagle.setFrame(f4);
       train.setFrame(f2);
+      turingTape.setFrame(f2);
     }
 
     rafId = requestAnimationFrame(render);
