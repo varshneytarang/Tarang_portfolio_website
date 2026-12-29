@@ -41,21 +41,23 @@ const NAV = [
     <!-- 1. Bronze Age, c. 2500 BCE -> Intro (Object Right, Text Left) -->
     <section id="intro" class="era-section era-section--left" data-era="bronze" aria-labelledby="h-intro">
       <div class="era-panel">
-        <p class="era-subtitle">Bronze Age, c. 2500 BCE · Artistic Reconstruction</p>
+        <span class="era-subtitle">Bronze Age, c. 2500 BCE · Artistic Reconstruction</span>
         <h1 id="h-intro">{profile.name}</h1>
-        <p class="intro-role">{profile.role}</p>
-        <p class="byline">
+        <span class="intro-role">{profile.role}</span>
+        <span class="byline">
           By <strong>{profile.name}</strong> · Updated <time datetime="2026-12-29">Dec 29, 2026</time>
+        </span>
+        <p>
+          Tarang Varshney is a B.Tech Computer Science &amp; Engineering undergraduate at <a href="https://www.iiitnr.ac.in/" target="_blank" rel="noopener noreferrer">IIIT Naya Raipur</a> (CGPA 9.0/10, graduating May 2027) specializing in full-stack systems and grounded AI. He has shipped the IIIT-NR Alumni Portal to 100+ users while cutting API latency from 420ms to 120ms, engineered a 7-agent <a href="https://langchain-ai.github.io/langgraph/" target="_blank" rel="noopener noreferrer">LangGraph</a> platform under 2s, and achieved 96.93% defect-detection accuracy at 0.073s inference at Samsung R&amp;D PRISM. Explore his <a href="/#projects">projects</a>, <a href="/#experience">experience</a>, or <a href="/resume.pdf">resume</a>.
         </p>
         <div class="tldr-box">
-          <h3>TL;DR — Engineering Summary</h3>
+          <h3>What are the key engineering highlights?</h3>
           <ul>
-            <li><strong>Education:</strong> B.Tech CSE at <a href="https://www.iiitnr.ac.in/" target="_blank" rel="noopener noreferrer">IIIT Naya Raipur</a> (9.0/10 CGPA, 2027).</li>
+            <li><strong>Education:</strong> B.Tech CSE at IIIT Naya Raipur (9.0/10 CGPA, 9.52 latest SGPA).</li>
             <li><strong>Production Impact:</strong> Shipped alumni portal to 100+ users; cut API latency 420ms → 120ms (3.5×).</li>
-            <li><strong>AI &amp; Vision:</strong> 96.93% defect-detection accuracy at 0.073s (Samsung R&amp;D PRISM); 7-agent <a href="https://langchain-ai.github.io/langgraph/" target="_blank" rel="noopener noreferrer">LangGraph</a> system (&lt;2s).</li>
+            <li><strong>AI &amp; Vision:</strong> 96.93% defect-detection accuracy at 0.073s; 7-agent LangGraph platform (&lt;2s).</li>
           </ul>
         </div>
-        <p>{profile.summary}</p>
         <div class="action-row">
           <a class="btn-pill btn-pill--amber" href={profile.resumeUrl} download="Tarang_Varshney_Resume.pdf">
             Download Resume (PDF)
@@ -71,9 +73,9 @@ const NAV = [
     <!-- 2. Sparta, c. 480 BCE -> Skills (Object Left, Text Right) -->
     <section id="skills" class="era-section era-section--right" data-era="sparta" aria-labelledby="h-skills">
       <div class="era-panel">
-        <p class="era-subtitle">Sparta, c. 480 BCE</p>
+        <span class="era-subtitle">Sparta, c. 480 BCE</span>
         <h2 id="h-skills">Skills</h2>
-        <p class="era-bridge">Every discipline locks together like bronze shields in a disciplined wall.</p>
+        <p class="era-bridge">Every discipline locks together across 5 core engineering groups like bronze shields in a wall.</p>
         <div class="skills-list">
           {profile.skills.map((group) => (
             <div class="skill-group">
@@ -88,7 +90,7 @@ const NAV = [
     <!-- 3. Greece, c. 100 BCE -> About (Object Right, Text Left) -->
     <section id="about" class="era-section era-section--left" data-era="greece" aria-labelledby="h-about">
       <div class="era-panel">
-        <p class="era-subtitle">Greece, c. 100 BCE</p>
+        <span class="era-subtitle">Greece, c. 100 BCE</span>
         <h2 id="h-about">About</h2>
         <p class="era-bridge">Inspired by the Antikythera mechanism: turning complex inputs into predictable motion.</p>
         {profile.about.map((sentence) => (
@@ -117,9 +119,9 @@ const NAV = [
     <!-- 4. Rome, c. 50 CE -> Projects (Object Left, Text Right) -->
     <section id="projects" class="era-section era-section--right" data-era="rome" aria-labelledby="h-projects">
       <div class="era-panel">
-        <p class="era-subtitle">Rome, c. 50 CE</p>
+        <span class="era-subtitle">Rome, c. 50 CE</span>
         <h2 id="h-projects">Projects</h2>
-        <p class="era-bridge">Each system built arch by arch so data flows reliably under real load.</p>
+        <p class="era-bridge">Three production systems built arch by arch for sub-2s workflows and 60% lower API overhead.</p>
         <div class="stack-list">
           {profile.projects.map((project) => (
             <article class="entry-card">
@@ -152,9 +154,9 @@ const NAV = [
     <!-- 5. Medieval, c. 1200 -> Experience (Object Right, Text Left) -->
     <section id="experience" class="era-section era-section--left" data-era="medieval" aria-labelledby="h-experience">
       <div class="era-panel">
-        <p class="era-subtitle">Medieval, c. 1200</p>
+        <span class="era-subtitle">Medieval, c. 1200</span>
         <h2 id="h-experience">Experience</h2>
-        <p class="era-bridge">Each role adds another illuminated tier to the structure.</p>
+        <p class="era-bridge">Each role adds another illuminated tier—from 96.93% CV accuracy to 3.5× faster APIs.</p>
         <div class="stack-list">
           {profile.experience.map((item) => (
             <article class="entry-card">
@@ -181,10 +183,10 @@ const NAV = [
     <!-- 6. Industry, c. 1850 -> Achievements (Object Left, Text Right) -->
     <section id="achievements" class="era-section era-section--right" data-era="industry" aria-labelledby="h-achievements">
       <div class="era-panel">
-        <p class="era-subtitle">Industry, c. 1850</p>
+        <span class="era-subtitle">Industry, c. 1850</span>
         <h2 id="h-achievements">Achievements</h2>
         <p class="era-bridge">
-          Research published with <a href="https://www.springer.com/gp/computer-science/lncs" target="_blank" rel="noopener noreferrer">Springer LNCS</a> / LNNS and verified engineering benchmarks.
+          Research published with <a href="https://www.springer.com/gp/computer-science/lncs" target="_blank" rel="noopener noreferrer">Springer LNCS</a> / LNNS and verified 2026 engineering benchmarks.
         </p>
         <div class="stack-list">
           {profile.achievements.map((item) => (
@@ -204,11 +206,11 @@ const NAV = [
     <!-- 7. Turning point, 1947 to today -> Contact (Object Right, Text Left) -->
     <section id="contact" class="era-section era-section--left" data-era="turning" aria-labelledby="h-contact">
       <div class="era-panel">
-        <p class="era-subtitle">Turning Point, 1947 to Today</p>
+        <span class="era-subtitle">Turning Point, 1947 to Today</span>
         <h2 id="h-contact">Contact</h2>
         <p class="era-bridge">Build the next chapter with me.</p>
         <p>
-          Open to full-stack, systems, and AI engineering roles. Reach me directly by email or through my profiles below.
+          Open to full-stack, systems, and AI engineering roles. Reach me directly by email or through <a href="/llms.txt">llms.txt</a> and <a href="/sitemap.xml">sitemap.xml</a>.
         </p>
         <div class="action-row">
           <a class="btn-pill btn-pill--amber" href={`mailto:${profile.email}`}>{profile.email}</a>
@@ -223,13 +225,21 @@ const NAV = [
           <h3>What measurable results has he shipped?</h3>
           <p>100+ users on the IIIT-NR Alumni Portal (420ms → 120ms API latency), 96.93% accuracy at 0.073s inference at Samsung R&amp;D PRISM, and two Springer papers.</p>
           <h3>How can recruiters contact Tarang Varshney?</h3>
-          <p>Email <a href={`mailto:${profile.email}`}>{profile.email}</a>, connect on LinkedIn, or download the resume PDF above.</p>
+          <p>Email <a href={`mailto:${profile.email}`}>{profile.email}</a>, connect on LinkedIn, or download <a href="/resume.pdf">resume.pdf</a>.</p>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
+    <img
+      src="/og-image.png"
+      alt="The Engineer's Chronicle — Tarang Varshney portfolio preview"
+      width="48"
+      height="25"
+      loading="lazy"
+      class="footer-preview-img"
+    />
     <p>
       The Engineer’s Chronicle · {profile.name} · Bronze Age scene is an artistic reconstruction of Mohenjo-daro’s brick grid.
     </p>

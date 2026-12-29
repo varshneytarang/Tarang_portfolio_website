@@ -14,7 +14,7 @@ interface Props {
 }
 
 const {
-  title = `${profile.name} — ${profile.role}`,
+  title = 'Tarang Varshney — Full-Stack, Systems & AI Engineer',
   description = 'Tarang Varshney is a Full-Stack & AI Engineer at IIIT Naya Raipur (CGPA 9.0/10) building React, FastAPI, PostgreSQL, and LangGraph systems.',
 } = Astro.props;
 
@@ -37,66 +37,99 @@ const faqs = [
   },
 ];
 
-const jsonLd = {
+const personSchema = {
   '@context': 'https://schema.org',
-  '@graph': [
+  '@type': 'ProfilePage',
+  url: canonicalUrl,
+  datePublished: publishedIso,
+  dateModified: publishedIso,
+  mainEntity: {
+    '@type': 'Person',
+    name: profile.name,
+    jobTitle: profile.role,
+    description: profile.summary,
+    email: `mailto:${profile.email}`,
+    url: canonicalUrl,
+    image: ogImageUrl,
+    sameAs: [profile.github, profile.linkedin, profile.atcoder, profile.leetcode],
+    alumniOf: {
+      '@type': 'CollegeOrUniversity',
+      name: 'International Institute of Information Technology, Naya Raipur',
+      url: 'https://www.iiitnr.ac.in/',
+    },
+    knowsAbout: profile.skills.flatMap((g) => g.items.split(',').map((s) => s.trim())),
+  },
+};
+
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Tarang Varshney Engineering',
+  url: canonicalUrl,
+  logo: ogImageUrl,
+  sameAs: [profile.github, profile.linkedin],
+};
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  author: {
+    '@type': 'Person',
+    name: profile.name,
+    url: canonicalUrl,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'Tarang Varshney Engineering',
+    logo: { '@type': 'ImageObject', url: ogImageUrl },
+  },
+  datePublished: publishedIso,
+  dateModified: publishedIso,
+  image: ogImageUrl,
+  mainEntityOfPage: canonicalUrl,
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a,
+    },
+  })),
+};
+
+const howToSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: 'How to review Tarang Varshney for engineering roles',
+  description: 'Three-step guide for recruiters and hiring managers evaluating Tarang Varshney.',
+  step: [
     {
-      '@type': 'ProfilePage',
-      '@id': `${canonicalUrl}#profilepage`,
-      url: canonicalUrl,
-      datePublished: publishedIso,
-      dateModified: publishedIso,
-      mainEntity: { '@id': `${canonicalUrl}#person` },
+      '@type': 'HowToStep',
+      position: 1,
+      name: 'Review production projects',
+      text: 'Inspect the City Governance Multi-Agent AI System, MailWise, and Web QA RAG Extension.',
+      url: `${canonicalUrl}#projects`,
     },
     {
-      '@type': 'Person',
-      '@id': `${canonicalUrl}#person`,
-      name: profile.name,
-      jobTitle: profile.role,
-      description: profile.summary,
-      email: `mailto:${profile.email}`,
-      url: canonicalUrl,
-      image: ogImageUrl,
-      sameAs: [profile.github, profile.linkedin, profile.atcoder, profile.leetcode],
-      alumniOf: {
-        '@type': 'CollegeOrUniversity',
-        name: 'International Institute of Information Technology, Naya Raipur',
-        url: 'https://www.iiitnr.ac.in/',
-      },
-      knowsAbout: profile.skills.flatMap((g) => g.items.split(',').map((s) => s.trim())),
+      '@type': 'HowToStep',
+      position: 2,
+      name: 'Verify experience and research benchmarks',
+      text: 'Check Samsung R&D PRISM (96.93% accuracy at 0.073s), IIIT-NR Alumni Portal (100+ users), and Springer publications.',
+      url: `${canonicalUrl}#experience`,
     },
     {
-      '@type': 'Organization',
-      '@id': `${canonicalUrl}#organization`,
-      name: 'Tarang Varshney Engineering',
-      url: canonicalUrl,
-      logo: ogImageUrl,
-      founder: { '@id': `${canonicalUrl}#person` },
-      sameAs: [profile.github, profile.linkedin],
-    },
-    {
-      '@type': 'Article',
-      '@id': `${canonicalUrl}#article`,
-      headline: `${profile.name} — ${profile.role} Portfolio & Engineering Chronicle`,
-      description,
-      author: { '@id': `${canonicalUrl}#person` },
-      publisher: { '@id': `${canonicalUrl}#organization` },
-      datePublished: publishedIso,
-      dateModified: publishedIso,
-      image: ogImageUrl,
-      mainEntityOfPage: canonicalUrl,
-    },
-    {
-      '@type': 'FAQPage',
-      '@id': `${canonicalUrl}#faq`,
-      mainEntity: faqs.map((item) => ({
-        '@type': 'Question',
-        name: item.q,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: item.a,
-        },
-      })),
+      '@type': 'HowToStep',
+      position: 3,
+      name: 'Download resume or reach out',
+      text: `Download resume.pdf or email ${profile.email}.`,
+      url: `${canonicalUrl}#contact`,
     },
   ],
 };
@@ -128,7 +161,11 @@ const jsonLd = {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
 
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(howToSchema)} />
   </head>
   <body>
     <a class="skip-link" href="#intro">Skip to main content</a>

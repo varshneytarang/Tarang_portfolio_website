@@ -1,0 +1,7 @@
+User-Agent: *
+Allow: /
+Sitemap: https://www.tarangvarshney.dev/sitemap.xml
+LLMs-Txt: https://www.tarangvarshney.dev/llms.txt
+LLMs-Full-Txt: https://www.tarangvarshney.dev/llms-full.txt
+LLMs-Small-Txt: https://www.tarangvarshney.dev/llms-small.txt
+Contact: mailto:tarangvarshneya1@gmail.com

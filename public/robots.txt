@@ -13,6 +13,9 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
+User-agent: Claude-SearchBot
+Allow: /
+
 User-agent: PerplexityBot
 Allow: /
 
@@ -22,4 +25,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://tarangvarhsney.dev/sitemap.xml
+Sitemap: https://www.tarangvarshney.dev/sitemap.xml
