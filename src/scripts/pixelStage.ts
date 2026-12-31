@@ -87,6 +87,7 @@ export function initPixelStage(stage: HTMLElement): void {
       ? Math.max(1, Math.floor(rect.width / 320))
       : Math.max(1, Math.ceil(Math.max(rect.width / 320, rect.height / 180)));
     world.style.transform = `translate(-50%, -50%) scale(${scale})`;
+    ScrollTrigger.refresh();
   };
   updateWorldScale();
   window.addEventListener('resize', updateWorldScale);
@@ -223,21 +224,15 @@ export function initPixelStage(stage: HTMLElement): void {
       pCtx.imageSmoothingEnabled = false;
 
       if (id === 'intro') {
+        // Keep #intro immediately visible on initial load
         gsap.fromTo(
           panel,
-          { clipPath: 'inset(0% 0% 100% 0%)', y: -14 },
+          { y: -8 },
           {
-            clipPath: 'inset(0% 0% 0% 0%)',
             y: 0,
-            duration: 0.65,
-            ease: 'steps(12)',
-            clearProps: 'clipPath,transform',
-            onUpdate() {
-              renderPanelPixelAssembly(pCanvas, pCtx, this.progress());
-            },
-            onComplete() {
-              pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
-            },
+            duration: 0.35,
+            ease: 'steps(6)',
+            clearProps: 'transform',
           },
         );
       } else {
